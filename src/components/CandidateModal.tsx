@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check, ArrowRight, Save, Clock, CheckCircle2 } from 'lucide-react'
 import { Candidate } from '../types'
@@ -22,6 +22,20 @@ export default function CandidateModal({
 
   const [activeTab, setActiveTab] = useState<'dossier' | 'interview'>('dossier')
   const [feedbackSaved, setFeedbackSaved] = useState(false)
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = 'unset'
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [onClose])
 
   const pillars = [
     { label: 'Required Skills', score: candidate.scoreBreakdown.requiredSkills },
